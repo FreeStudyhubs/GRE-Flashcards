@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>GRE Quant | Professional Objective Test</title>
+    <!-- MathJax for professional math rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef2f5;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #1a2c3e;
+        }
+
+        .quiz-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Main card */
+        .quiz-card {
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .quiz-header {
+            background: #0f2b3d;
+            padding: 1.5rem 2rem;
+            color: white;
+        }
+
+        .quiz-header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quiz-header p {
+            color: #b9d0e7;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .progress-panel {
+            background: #e9edf2;
+            padding: 0.75rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+            color: #1e4663;
+            border-bottom: 1px solid #cfdfed;
+            font-size: 0.9rem;
+        }
+
+        .quiz-body {
+            padding: 2rem 2rem 2rem 2rem;
+        }
+
+        /* question area */
+        .question-text {
+            font-size: 1.35rem;
+            font-weight: 500;
+            line-height: 1.45;
+            background: #f6fafe;
+            padding: 1.3rem 1.6rem;
+            border-radius: 24px;
+            margin-bottom: 2rem;
+            border-left: 6px solid #2c7da0;
+            color: #0b3b4f;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        .options-area {
+            margin-bottom: 2rem;
+        }
+
+        .option-row {
+            background: #ffffff;
+            border: 1.5px solid #e0e9f0;
+            border-radius: 18px;
+            margin-bottom: 12px;
+            padding: 0.9rem 1.2rem;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+        }
+
+        .option-row:hover {
+            background: #f1f9ff;
+            border-color: #8bb3cf;
+            transform: translateX(4px);
+        }
+
+        .option-row.selected {
+            background: #e4f0fa;
+            border-color: #2c7da0;
+            box-shadow: 0 2px 6px rgba(44,125,160,0.15);
+        }
+
+        .option-prefix {
+            font-weight: 700;
+            width: 42px;
+            font-size: 1rem;
+            color: #2c7da0;
+        }
+
+        .option-content {
+            flex: 1;
+            line-height: 1.4;
+        }
+
+        .math {
+            font-family: monospace;
+        }
+
+        /* action buttons */
+        .action-bar {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            background: #e2e8f0;
+            padding: 0.7rem 1.6rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .btn-submit {
+            background: #1e6f5c;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            background: #0e5a4a;
+            transform: scale(1.01);
+        }
+
+        .btn-primary {
+            background: #2c7da0;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1f5e7a;
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1.5px solid #bdd4e4;
+        }
+
+        .btn-outline:hover {
+            background: #f0f6fc;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* feedback card */
+        .feedback-card {
+            margin-top: 1.8rem;
+            border-radius: 20px;
+            padding: 1rem 1.4rem;
+            font-size: 0.95rem;
+            border-left: 5px solid;
+            transition: 0.1s;
+        }
+
+        .feedback-correct {
+            background: #e0f2e9;
+            border-left-color: #1e6f5c;
+            color: #115c4a;
+        }
+
+        .feedback-wrong {
+            background: #fee9e6;
+            border-left-color: #c44536;
+            color: #8b2c1e;
+        }
+
+        .feedback-neutral {
+            background: #f2f4f8;
+            border-left-color: #7f8c8d;
+        }
+
+        .summary-container {
+            text-align: center;
+            padding: 1rem 0;
+        }
+
+        .restart-btn {
+            background: #0f2b3d;
+            color: white;
+            margin-top: 1rem;
+            padding: 0.8rem 2rem;
+        }
+
+        .end-stats {
+            font-size: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: 0;
+            height: 1px;
+            background: #d4e0e9;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem;
+            }
+            .quiz-body {
+                padding: 1.5rem;
+            }
+            .question-text {
+                font-size: 1.1rem;
+                padding: 1rem;
+            }
+            .option-row {
+                padding: 0.7rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper">
+    <div class="quiz-card">
+        <div class="quiz-header">
+            <h1>📐 GRE Quantitative Reasoning</h1>
+            <p>Objective flashcards · Select & submit · Detailed correct answers shown after submission</p>
+        </div>
+        <div class="progress-panel">
+            <span>📌 Question <span id="questionCounter">0</span> / <span id="totalQuestions">0</span></span>
+            <span>✅ Submitted: <span id="submittedCount">0</span> / <span id="totalSubmit">0</span></span>
+        </div>
+        <div class="quiz-body" id="quizBody">
+            <!-- dynamic content injected here -->
+        </div>
+    </div>
+</div>
+
+<script>
+    // -------------------- MASTER FLASHCARD DATA (exactly as original, with proper math) --------------------
+    const flashcards = [
+        { question: "In GRE Quantitative Comparison questions, what does answer choice (C) always represent?", correct: "The two quantities are equal." },
+        { question: "In GRE Quantitative Comparison questions, what does answer choice (D) always represent?", correct: "The relationship cannot be determined from the information given." },
+        { question: "True or False: Geometric figures in the GRE are always drawn to scale.", correct: "False" },
+        { question: "Regarding GRE figures, what should be assumed about lines that appear to be straight?", correct: "They are actually straight." },
+        { question: "Coordinate systems and graphical data presentations in the GRE are drawn to _____ .", correct: "scale" },
+        { question: "If \\(x\\), \\(y\\), and \\(z\\) are three consecutive integers such that \\(x < y < z\\), how does the average of \\(x\\) and \\(z\\) relate to \\(y\\)?", correct: "They are equal (the average of the smallest and largest terms equals the middle term)." },
+        { question: "What is the sign of a negative base raised to an even exponent?", correct: "Positive" },
+        { question: "What is the sign of a negative base raised to an odd exponent?", correct: "Negative" },
+        { question: "Pythagorean Theorem: choose the correct definition.", correct: "A formula \\(a^2 + b^2 = c^2\\) used to find side lengths, applicable ONLY to right triangles." },
+        { question: "According to the Third Side Rule, the third side of any triangle must be greater than the _____ of the other two sides.", correct: "difference" },
+        { question: "According to the Third Side Rule, the third side of any triangle must be less than the _____ of the other two sides.", correct: "sum" },
+        { question: "What is the algebraic rule for multiplying terms with the same base, such as \\(y^a \\times y^b \\times y^c\\)?", correct: "Keep the base and add the exponents (\\(y^{a+b+c}\\))." },
+        { question: "If \\(y\\) is a negative number, which is greater: \\(y^9\\) or \\(3y^9\\)?", correct: "\\(y^9\\) (because \\(3y^9\\) is more negative than \\(y^9\\))." },
+        { question: "If the product \\(xy > 0\\) and the product \\(yz < 0\\), what must be the sign of the product \\(xz\\)?", correct: "Negative" },
+        { question: "What is the formula for calculating Percent Change?", correct: "\\(\\left( \\frac{\\text{Difference}}{\\text{Original}} \\times 100 \\right) \\%\\)" },
+        { question: "How is the 'Range' of a list of numbers calculated?", correct: "Greatest value minus the smallest value." },
+        { question: "If a square has an area \\(a\\), what is the length of its side in terms of \\(a\\)?", correct: "\\(\\sqrt{a}\\)" },
+        { question: "What is the length of the diagonal \\(d\\) of a square with area \\(a\\)?", correct: "\\(d = \\sqrt{2a}\\)" },
+        { question: "When solving percentage word problems without a fixed total, what is a 'smart number' to assume for the total?", correct: "100" },
+        { question: "In a data set of 43 items arranged from least to greatest, which item number is the median?", correct: "The 22nd item." },
+        { question: "Concept: Median", correct: "Definition: The middle value in a data set when all points are arranged in order from least to greatest." },
+        { question: "In a set of evenly spaced numbers, the arithmetic mean (average) is always equal to the _____.", correct: "median" },
+        { question: "What is the formula for the sum of the interior degree measures of a polygon with \\(n\\) sides?", correct: "\\((n - 2) \\times 180\\)" },
+        { question: "What is the sum of the interior angles of a hexagon?", correct: "\\(720^\\circ\\)" },
+        { question: "What is the sum of the interior angles of a triangle?", correct: "\\(180^\\circ\\)" },
+        { question: "How many feet are equal to one yard?", correct: "3" },
+        { question: "If the ratio of \\(A\\) to \\(B\\) is \\(7:4\\) and the ratio of \\(B\\) to \\(C\\) is \\(2:1\\), what is the combined ratio of \\(A:B:C\\)?", correct: "\\(7:4:2\\)" },
+        { question: "If a ratio set \\(A:B:C\\) is \\(7:4:2\\), the total number of items must be a multiple of what number?", correct: "13 (the sum of \\(7 + 4 + 2\\))" },
+        { question: "What is the formula for the circumference of a circle with radius \\(r\\)?", correct: "\\(2\\pi r\\)" },
+        { question: "What is the formula for the perimeter of a circular sector with radius \\(r\\) and arc length \\(L\\)?", correct: "\\(2r + L\\)" },
+        { question: "How do you calculate the length of an arc for a sector with central angle \\(x^\\circ\\) and radius \\(r\\)?", correct: "\\(\\frac{x}{360} \\times 2\\pi r\\)" },
+        { question: "How does increasing the spread of numbers in a set away from the mean affect the standard deviation?", correct: "It increases the standard deviation." },
+        { question: "Isosceles Triangle definition:", correct: "A triangle with at least two sides of equal length." },
+        { question: "Two lines are perpendicular on the \\(xy\\)-plane if their slopes are _____.", correct: "negative reciprocals" },
+        { question: "If a company's total expense is composed of a fixed amount plus a variable amount proportional to clients, what is the general linear equation for total expense \\(E\\)?", correct: "\\(E = \\text{Fixed Cost} + (\\text{Variable Rate} \\times \\text{Clients})\\)" },
+        { question: "What is the value of \\((-3)^4\\)?", correct: "81" },
+        { question: "What is the value of \\((-3)^{-3}\\)?", correct: "\\(-\\frac{1}{27}\\)" },
+        { question: "If the sides of an equilateral triangle are \\(4x\\), \\(6y\\), and 24, what is the value of \\(x\\)?", correct: "6" },
+        { question: "If the sides of an equilateral triangle are \\(4x\\), \\(6y\\), and 24, what is the value of \\(y\\)?", correct: "4" },
+        { question: "In a right triangle with legs of length 3 and 4, what is the length of the hypotenuse?", correct: "5" },
+        { question: "If a triangle has sides of length 3 and 4, and the third side is \\(x\\), what is the possible range for \\(x\\)?", correct: "\\(1 < x < 7\\)" },
+        { question: "How is the probability of an event calculated from a percentage distribution?", correct: "Convert the percentage to a decimal (e.g., \\(3\\% = 0.03\\))." },
+        { question: "If Tammy buys a magazine for \\(\\$1.30\\) and sells it for \\(\\$2.30\\), what is her profit per copy?", correct: "\\(\\$1.00\\)" },
+        { question: "If list \\(X = \\{4, 32\\}\\), and list \\(Y\\) is formed by dividing each term by 2 and adding 5, what are the new values?", correct: "7 and 21" },
+        { question: "To determine which of two positive numbers \\(p\\) and \\(q\\) is greater given \\(17\\% \\text{ of } p = 18\\% \\text{ of } q\\), which variable must be larger?", correct: "\\(p\\) (it requires a larger base to equal the same result with a smaller percentage)." },
+        { question: "If \\(12b = 2g\\), what is the ratio of \\(g\\) to \\(b\\)?", correct: "6 to 1 (or \\(\\frac{6}{1}\\))" },
+        { question: "In the inequality \\(m + 5 < \\frac{3}{2}\\), what is the maximum possible value for \\(m\\)?", correct: "Any value less than \\(-3.5\\)." },
+        { question: "When a question asks for 'all such numbers' or 'all such expressions', what does this imply about the answer format?", correct: "It is a multiple-choice question where more than one answer may be correct." },
+        { question: "For a set of integers between \\(-2\\) and 12 'inclusive', are \\(-2\\) and 12 included in the set?", correct: "Yes" },
+        { question: "What is the slope of the line \\(4x + 5y = 9\\)?", correct: "\\(-\\frac{4}{5}\\)" },
+        { question: "If a line has a slope of \\(-\\frac{4}{5}\\), what is the slope of a line perpendicular to it?", correct: "\\(\\frac{5}{4}\\)" }
+    ];
+
+    // ----- Distractor generation (professional & relevant) -----
+    function generateOptionsForQuestion(qText, correctAns, idx) {
+        // custom distractors for better quality
+        if (correctAns === "The two quantities are equal.") return ["Quantity A is greater.", "Quantity B is greater.", "The relationship cannot be determined.", correctAns];
+        if (correctAns === "The relationship cannot be determined from the information given.") return ["Quantity A is greater.", "The two quantities are equal.", "Quantity B is greater.", correctAns];
+        if (correctAns === "False") return ["True", "Only if labeled 'Note: figure drawn to scale'", "Depends on the problem", correctAns];
+        if (correctAns === "They are actually straight.") return ["They might be curved.", "They are approximate.", "They are not necessarily straight.", correctAns];
+        if (correctAns === "scale") return ["not to scale", "approximate but proportional", "exact only for coordinates", correctAns];
+        if (correctAns.includes("average of the smallest and largest")) return ["The average is greater than y", "The average is less than y", "It depends on the starting integer", correctAns];
+        if (correctAns === "Positive") return ["Negative", "Zero", "Cannot be determined", correctAns];
+        if (correctAns === "Negative") return ["Positive", "Zero", "Undefined", correctAns];
+        if (correctAns.includes("a^2 + b^2 = c^2")) return ["Leg^2 + hypotenuse^2 = other leg^2", "a + b = c for any triangle", "Only for isosceles triangles", correctAns];
+        if (correctAns === "difference") return ["sum", "product", "absolute value", correctAns];
+        if (correctAns === "sum") return ["difference", "product", "quotient", correctAns];
+        if (correctAns.includes("Keep the base")) return ["Multiply exponents", "Divide exponents", "Subtract exponents", correctAns];
+        if (correctAns.includes("y^9")) return ["3y^9", "They are equal", "Depends on the absolute value", correctAns];
+        if (correctAns === "Negative") return ["Positive", "Zero", "Cannot be determined", correctAns];
+        if (correctAns.includes("Percent Change")) return ["(Original/Difference)*100", "Difference / New ×100", "Original/Difference", correctAns];
+        if (correctAns === "Greatest value minus the smallest value.") return ["Average of max and min", "Sum of extremes", "Midrange", correctAns];
+        if (correctAns === "\\sqrt{a}") return ["a^2", "a/2", "2a", correctAns];
+        if (correctAns === "d = \\sqrt{2a}") return ["d = a√2", "d = 2√a", "d = a/√2", correctAns];
+        if (correctAns === "100") return ["50", "200", "10", correctAns];
+        if (correctAns === "The 22nd item.") return ["21st item", "23rd item", "Median is average of 21st and 22nd", correctAns];
+        if (correctAns === "median") return ["mode", "range", "standard deviation", correctAns];
+        if (correctAns === "(n - 2) × 180") return ["n × 180", "(n-2)×90", "n×360", correctAns];
+        if (correctAns === "720^\\circ") return ["540°", "900°", "360°", correctAns];
+        if (correctAns === "180^\\circ") return ["90°", "360°", "270°", correctAns];
+        if (correctAns === "3") return ["2", "1", "12", correctAns];
+        if (correctAns === "7:4:2") return ["14:8:4", "7:2:1", "7:8:2", correctAns];
+        if (correctAns.includes("13")) return ["7", "11", "9", correctAns];
+        if (correctAns === "2\\pi r") return ["\\pi r^2", "\\pi d", "2\\pi d", correctAns];
+        if (correctAns === "2r + L") return ["r + L", "2L + r", "\\pi r + L", correctAns];
+        if (correctAns.includes("arc")) return ["\\frac{x}{180} \\pi r", "\\frac{x}{360} \\pi r^2", "\\frac{x}{180} \\times 2r", correctAns];
+        if (correctAns === "It increases the standard deviation.") return ["It decreases SD", "No effect", "SD becomes zero", correctAns];
+        if (correctAns === "A triangle with at least two sides of equal length.") return ["All sides different", "One angle 90°", "All angles equal", correctAns];
+        if (correctAns === "negative reciprocals") return ["equal", "opposite signs", "reciprocals", correctAns];
+        if (correctAns.includes("Fixed Cost")) return ["E = rate × clients", "E = Fixed + clients", "E = variable only", correctAns];
+        if (correctAns === "81") return ["-81", "27", "-27", correctAns];
+        if (correctAns === "-\\frac{1}{27}") return ["\\frac{1}{27}", "-27", "27", correctAns];
+        if (correctAns === "6") return ["4", "8", "12", correctAns];
+        if (correctAns === "4") return ["6", "2", "8", correctAns];
+        if (correctAns === "5") return ["7", "6", "4.5", correctAns];
+        if (correctAns === "1 < x < 7") return ["0 < x < 5", "2 < x < 8", "x > 1", correctAns];
+        if (correctAns.includes("Convert the percentage")) return ["Multiply by 100", "Divide by 100 and keep %", "Use fraction", correctAns];
+        if (correctAns === "\\$1.00") return ["$0.50", "$1.30", "$2.30", correctAns];
+        if (correctAns === "7 and 21") return ["2 and 16", "4 and 21", "6 and 18", correctAns];
+        if (correctAns.includes("p")) return ["q", "Both equal", "Cannot determine", correctAns];
+        if (correctAns.includes("6 to 1")) return ["2 to 3", "1 to 6", "12 to 2", correctAns];
+        if (correctAns.includes("-3.5")) return ["-3.5 exactly", "Any value greater than -3.5", "m ≤ -3.5", correctAns];
+        if (correctAns.includes("more than one answer")) return ["Single answer only", "Numerical entry", "Fraction only", correctAns];
+        if (correctAns === "Yes") return ["No", "Only -2 is included", "Only 12 is included", correctAns];
+        if (correctAns === "-\\frac{4}{5}") return ["\\frac{4}{5}", "\\frac{5}{4}", "-\\frac{5}{4}", correctAns];
+        if (correctAns === "\\frac{5}{4}") return ["-\\frac{5}{4}", "\\frac{4}{5}", "-\\frac{4}{5}", correctAns];
+        
+        // generic fallback
+        return ["Option A (incorrect)", "Option B (incorrect)", "Option C (incorrect)", correctAns];
+    }
+
+    let currentIndex = 0;
+    let selectedAnswers = new Array(flashcards.length).fill(null);
+    let submittedStatus = new Array(flashcards.length).fill(false);
+    let optionsCache = {};
+
+    // DOM elements
+    const quizBody = document.getElementById("quizBody");
+    const questionCounterSpan = document.getElementById("questionCounter");
+    const totalQuestionsSpan = document.getElementById("totalQuestions");
+    const submittedCountSpan = document.getElementById("submittedCount");
+    const totalSubmitSpan = document.getElementById("totalSubmit");
+
+    function updateStats() {
+        const submittedTotal = submittedStatus.filter(v => v === true).length;
+        questionCounterSpan.innerText = currentIndex + 1;
+        totalQuestionsSpan.innerText = flashcards.length;
+        submittedCountSpan.innerText = submittedTotal;
+        totalSubmitSpan.innerText = flashcards.length;
+    }
+
+    function renderCurrentQuestion() {
+        const q = flashcards[currentIndex];
+        const correctAns = q.correct;
+        if (!optionsCache[currentIndex]) {
+            optionsCache[currentIndex] = generateOptionsForQuestion(q.question, correctAns, currentIndex);
+            // shuffle for objectivity
+            for (let i = optionsCache[currentIndex].length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [optionsCache[currentIndex][i], optionsCache[currentIndex][j]] = [optionsCache[currentIndex][j], optionsCache[currentIndex][i]];
+            }
+        }
+        const options = optionsCache[currentIndex];
+        const selectedVal = selectedAnswers[currentIndex];
+        const isSubmitted = submittedStatus[currentIndex];
+
+        let optionsHtml = "";
+        const letters = ["A", "B", "C", "D"];
+        options.forEach((opt, idx) => {
+            const isSelected = (selectedVal === opt);
+            const selectedClass = isSelected ? "selected" : "";
+            optionsHtml += `
+                <div class="option-row ${selectedClass}" data-opt-index="${idx}" data-opt-value="${escapeHtml(opt)}">
+                    <div class="option-prefix">${letters[idx]}.</div>
+                    <div class="option-content">${formatMath(escapeHtml(opt))}</div>
+                </div>
+            `;
+        });
+
+        let feedbackHtml = "";
+        if (isSubmitted) {
+            const isCorrect = (selectedVal === correctAns);
+            feedbackHtml = `
+                <div class="feedback-card ${isCorrect ? 'feedback-correct' : 'feedback-wrong'}">
+                    <strong>${isCorrect ? '✓ Correct' : '✗ Incorrect'}</strong><br>
+                    <strong>Correct answer:</strong> ${formatMath(escapeHtml(correctAns))}<br>
+                    ${!isCorrect ? `<span style="font-size:0.85rem;">Your selection: ${formatMath(escapeHtml(selectedVal || 'None'))}</span>` : ''}
+                </div>
+            `;
+        } else {
+            feedbackHtml = `
+                <div class="feedback-card feedback-neutral">
+                    💡 Select an option and click <strong>Submit Answer</strong> to check your response.
+                </div>
+            `;
+        }
+
+        const disableSubmit = isSubmitted ? 'disabled' : '';
+
+        const html = `
+            <div class="question-text">${formatMath(escapeHtml(q.question))}</div>
+            <div class="options-area" id="optionsArea">
+                ${optionsHtml}
+            </div>
+            <div class="action-bar">
+                <button class="btn-outline" id="prevBtn" ${currentIndex === 0 ? 'disabled' : ''}>← Previous</button>
+                <button class="btn-submit" id="submitBtn" ${disableSubmit}>📥 Submit Answer</button>
+                <button class="btn-primary" id="nextBtn" ${currentIndex === flashcards.length - 1 ? 'disabled' : ''}>Next →</button>
+            </div>
+            ${feedbackHtml}
+            ${currentIndex === flashcards.length - 1 && isSubmitted ? `<div style="margin-top:20px;"><button id="showSummaryBtn" class="restart-btn" style="background:#2c7da0;">🏁 View Final Summary</button></div>` : ''}
+        `;
+
+        quizBody.innerHTML = html;
+        attachEventListeners();
+        updateStats();
+        if (window.MathJax) {
+            MathJax.typesetPromise();
+        }
+    }
+
+    function attachEventListeners() {
+        document.querySelectorAll('.option-row').forEach(el => {
+            el.addEventListener('click', () => {
+                if (submittedStatus[currentIndex]) return;
+                const selectedValue = el.getAttribute('data-opt-value');
+                selectedAnswers[currentIndex] = selectedValue;
+                renderCurrentQuestion();
+            });
+        });
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        if (prevBtn) prevBtn.addEventListener('click', () => { if (currentIndex > 0) { currentIndex--; renderCurrentQuestion(); } });
+        if (nextBtn) nextBtn.addEventListener('click', () => { if (currentIndex < flashcards.length - 1) { currentIndex++; renderCurrentQuestion(); } });
+        if (submitBtn) {
+            submitBtn.addEventListener('click', () => {
+                if (submittedStatus[currentIndex]) return;
+                if (!selectedAnswers[currentIndex]) {
+                    alert("Please select an option before submitting.");
+                    return;
+                }
+                submittedStatus[currentIndex] = true;
+                renderCurrentQuestion();
+                updateStats();
+            });
+        }
+        const summaryBtn = document.getElementById('showSummaryBtn');
+        if (summaryBtn) {
+            summaryBtn.addEventListener('click', showFinalSummary);
+        }
+    }
+
+    function showFinalSummary() {
+        let totalCorrect = 0;
+        for (let i = 0; i < flashcards.length; i++) {
+            if (submittedStatus[i] && selectedAnswers[i] === flashcards[i].correct) totalCorrect++;
+        }
+        const totalSubmitted = submittedStatus.filter(v => v === true).length;
+        quizBody.innerHTML = `
+            <div class="summary-container">
+                <h2>🎯 Quiz Summary</h2>
+                <div class="end-stats">✅ Score: ${totalCorrect} / ${flashcards.length}</div>
+                <div>📊 Submitted questions: ${totalSubmitted} out of ${flashcards.length}</div>
+                <hr>
+                <button id="restartQuizBtn" class="restart-btn">⟳ Restart Quiz</button>
+                <button id="reviewIncorrectBtn" style="margin-left:12px; background:#4a6f8a; color:white; border:none; padding:0.7rem 1.4rem; border-radius:40px;">📖 Review All</button>
+            </div>
+        `;
+        document.getElementById('restartQuizBtn')?.addEventListener('click', () => {
+            selectedAnswers.fill(null);
+            submittedStatus.fill(false);
+            optionsCache = {};
+            currentIndex = 0;
+            renderCurrentQuestion();
+        });
+        document.getElementById('reviewIncorrectBtn')?.addEventListener('click', () => {
+            currentIndex = 0;
+            renderCurrentQuestion();
+        });
+    }
+
+    function formatMath(str) {
+        // replace inline math patterns with \( ... \) for MathJax
+        return str.replace(/\$(.*?)\$/g, '\\($1\\)');
+    }
+
+    function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // initial render
+    function init() {
+        updateStats();
+        renderCurrentQuestion();
+    }
+    init();
+</script>
+</body>
+</html>
