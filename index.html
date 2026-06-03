@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRE Quant Quiz · Interactive Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#2563eb; --bg2:#38bdf8; --bg3:#7dd3fc;
+  --card:#ffffff; --ink:#0f2a4a; --muted:#5b7290;
+  --line:#dbeafe; --indigo:#1d6fe0; --indigo-l:#eaf3ff;
+  --green:#0ea5a4; --green-l:#ecfeff; --red:#ef4444; --red-l:#fef2f2;
+  --amber:#f59e0b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(135deg,#1e54c7 0%,#2f8fe6 45%,#7dd3fc 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:820px;margin:0 auto;padding:28px 18px 80px}
+
+/* Header */
+header{text-align:center;color:#fff;padding:10px 0 26px}
+.brand{display:inline-flex;align-items:center;gap:13px;background:rgba(255,255,255,.95);
+  padding:10px 20px 10px 12px;border-radius:999px;margin-bottom:20px;
+  box-shadow:0 10px 30px -10px rgba(7,40,90,.5)}
+.brand-logo{width:52px;height:52px;border-radius:50%;display:block;
+  box-shadow:0 2px 8px rgba(7,40,90,.2)}
+.brand-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+.brand-name{font-family:'Lexend';font-weight:800;font-size:19px;letter-spacing:1px;
+  color:#2f8fe6}
+.brand-sub{font-size:11px;font-weight:600;color:#5b7290;letter-spacing:.2px}
+header .badge{display:inline-block;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);
+  padding:6px 16px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.5px;margin-bottom:14px}
+header h1{font-family:'Lexend';font-size:clamp(26px,5vw,40px);font-weight:800;line-height:1.1}
+header p{opacity:.92;margin-top:10px;font-size:15px;font-weight:500}
+
+/* Stats bar */
+.stats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:22px 0}
+.stat{background:rgba(255,255,255,.16);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);
+  color:#fff;border-radius:16px;padding:12px 20px;min-width:96px;text-align:center}
+.stat b{display:block;font-size:24px;font-family:'Lexend';font-weight:700}
+.stat span{font-size:12px;opacity:.85;font-weight:600}
+
+/* Progress */
+.progress{height:8px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden;margin:0 0 8px}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#bae6fd,#38bdf8);transition:width .4s ease}
+
+/* Topic filter */
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 22px}
+.filters button{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;
+  padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:.2s}
+.filters button:hover{background:rgba(255,255,255,.25)}
+.filters button.active{background:#fff;color:var(--indigo)}
+
+/* Card */
+.card{background:var(--card);border-radius:22px;padding:26px 26px 22px;
+  box-shadow:0 20px 50px -12px rgba(30,20,80,.45);margin-bottom:18px;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.qnum{background:var(--indigo);color:#fff;font-weight:700;font-size:13px;border-radius:10px;padding:5px 11px;font-family:'Lexend'}
+.topic-tag{background:var(--indigo-l);color:var(--indigo);font-weight:700;font-size:12px;border-radius:999px;padding:5px 12px}
+.qtext{font-size:19px;font-weight:700;line-height:1.45;font-family:'Lexend'}
+.diagram{margin:16px auto 4px;max-width:300px;background:#f8fafc;border:1px solid var(--line);border-radius:16px;padding:8px}
+.diagram svg{width:100%;height:auto;display:block}
+
+/* Options */
+.opts{margin-top:18px;display:flex;flex-direction:column;gap:11px}
+.opt{display:flex;align-items:center;gap:13px;border:2px solid var(--line);background:#fff;
+  border-radius:14px;padding:14px 16px;cursor:pointer;font-size:15.5px;font-weight:600;
+  text-align:left;font-family:inherit;color:var(--ink);transition:.18s;width:100%}
+.opt:hover:not(.locked){border-color:var(--indigo);background:var(--indigo-l)}
+.opt .key{flex:none;width:30px;height:30px;border-radius:9px;background:#f1f5f9;color:var(--muted);
+  display:grid;place-items:center;font-weight:800;font-size:14px;font-family:'Lexend';transition:.18s}
+.opt.correct{border-color:var(--green);background:var(--green-l)}
+.opt.correct .key{background:var(--green);color:#fff}
+.opt.wrong{border-color:var(--red);background:var(--red-l)}
+.opt.wrong .key{background:var(--red);color:#fff}
+.opt.locked{cursor:default}
+.opt .mark{margin-left:auto;font-size:18px;font-weight:800}
+
+/* Explanation */
+.explain{margin-top:16px;border-radius:14px;padding:15px 17px;font-size:15px;line-height:1.55;
+  background:var(--green-l);border-left:4px solid var(--green);display:none}
+.explain.show{display:block;animation:rise .3s ease}
+.explain.miss{background:var(--red-l);border-left-color:var(--red)}
+.explain b{font-family:'Lexend'}
+.explain .lab{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--green);display:block;margin-bottom:4px}
+.explain.miss .lab{color:var(--red)}
+
+/* Nav */
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:6px}
+.nav button{flex:1;border:none;border-radius:14px;padding:15px;font-size:15px;font-weight:700;
+  cursor:pointer;font-family:'Lexend';transition:.2s}
+.nav .prev{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.nav .prev:hover{background:rgba(255,255,255,.32)}
+.nav .next{background:#fff;color:var(--indigo)}
+.nav .next:hover{filter:brightness(.97);transform:translateY(-1px)}
+.nav button:disabled{opacity:.4;cursor:not-allowed}
+
+/* Result screen */
+.result{background:#fff;border-radius:22px;padding:40px 28px;text-align:center;
+  box-shadow:0 20px 50px -12px rgba(30,20,80,.45);animation:rise .4s ease}
+.result h2{font-family:'Lexend';font-size:30px;margin-bottom:8px}
+.score-ring{width:160px;height:160px;margin:18px auto;position:relative}
+.score-ring svg{transform:rotate(-90deg)}
+.score-ring .pct{position:absolute;inset:0;display:grid;place-items:center;font-family:'Lexend';font-size:38px;font-weight:800;color:var(--indigo)}
+.result p{color:var(--muted);font-size:16px;margin:6px 0 22px}
+.result .restart{background:linear-gradient(135deg,var(--indigo),#38bdf8);color:#fff;border:none;
+  padding:15px 34px;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;font-family:'Lexend'}
+.breakdown{text-align:left;margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
+.breakdown .row{display:flex;justify-content:space-between;padding:8px 0;font-size:14px;font-weight:600}
+.breakdown .row span:last-child{color:var(--indigo);font-weight:800;font-family:'Lexend'}
+
+footer{text-align:center;color:rgba(255,255,255,.9);font-size:13px;margin-top:36px;font-weight:500}
+.foot-badge{width:96px;height:96px;border-radius:50%;display:block;margin:0 auto 14px;
+  box-shadow:0 10px 30px -8px rgba(7,40,90,.55);border:3px solid rgba(255,255,255,.7)}
+.foot-tag{font-size:13px;opacity:.92}
+.foot-credit{font-size:13px;font-weight:700;margin-top:8px}
+.foot-credit b{font-family:'Lexend'}
+.foot-link{color:#fff;font-weight:800;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.6);
+  padding-bottom:1px;transition:.2s;white-space:nowrap}
+.foot-link:hover{color:#bae6fd;border-color:#bae6fd}
+.brand-link{color:#2f8fe6;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(47,143,230,.4)}
+.brand-link:hover{color:#1d6fe0}
+.foot-marian{font-size:12.5px;margin-top:10px;opacity:.92;font-weight:600}
+.foot-marian i{opacity:.85}
+@media(max-width:560px){
+  .card{padding:20px 18px}
+  .qtext{font-size:17px}
+  .opt{font-size:14.5px;padding:12px 13px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img src="assets/freestudy-badge.png" alt="FREESTUDY" class="brand-logo">
+      <div class="brand-text">
+        <span class="brand-name">FREESTUDY</span>
+        <span class="brand-sub">Homework &amp; Study Support · <a href="https://freestudyhub.store" target="_blank" rel="noopener" class="brand-link">freestudyhub.store</a></span>
+      </div>
+    </div>
+    <div class="badge">GRE QUANTITATIVE REASONING</div>
+    <h1>Quant Concept Quiz</h1>
+    <p>Tap an answer to lock it in — see the correct choice, explanation &amp; diagrams instantly.</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b id="sCur">1</b><span>Question</span></div>
+    <div class="stat"><b id="sScore">0</b><span>Correct</span></div>
+    <div class="stat"><b id="sTotal">0</b><span>Total</span></div>
+  </div>
+
+  <div class="progress"><i id="bar"></i></div>
+
+  <div class="filters" id="filters"></div>
+
+  <div id="stage"></div>
+
+  <footer>
+    <img src="assets/freestudy-badge.png" alt="FREESTUDY" class="foot-badge">
+    <p class="foot-tag">66 concept questions · multiple choice · diagrams for geometry &amp; coordinate topics</p>
+    <p class="foot-credit">Brought to you by <b>FREESTUDY</b> · <a href="https://freestudyhub.store" target="_blank" rel="noopener" class="foot-link">freestudyhub.store</a> · <a href="https://wa.me/234832710570" target="_blank" rel="noopener" class="foot-link">💬 +234 832 710 570</a></p>
+    <p class="foot-marian">Under the patronage of Mary, Seat of Wisdom &mdash; <i>Sedes Sapientiae, ora pro nobis</i></p>
+  </footer>
+</div>
+
+<script src="quiz-data.js"></script>
+<script src="diagrams.js"></script>
+<script>
+const KEYS = ['A','B','C','D','E'];
+let pool = QUIZ.slice();
+let idx = 0, score = 0;
+let answered = {}; // index -> chosen
+
+const stage = document.getElementById('stage');
+const bar = document.getElementById('bar');
+
+// Build topic filters
+const topics = ['All', ...Array.from(new Set(QUIZ.map(q=>q.topic)))];
+const filtersEl = document.getElementById('filters');
+topics.forEach(t=>{
+  const b=document.createElement('button');
+  b.textContent = t==='All' ? `All (${QUIZ.length})` : t;
+  if(t==='All') b.classList.add('active');
+  b.onclick=()=>{
+    [...filtersEl.children].forEach(c=>c.classList.remove('active'));
+    b.classList.add('active');
+    pool = t==='All' ? QUIZ.slice() : QUIZ.filter(q=>q.topic===t);
+    idx=0; score=0; answered={};
+    render();
+  };
+  filtersEl.appendChild(b);
+});
+
+function updateStats(){
+  document.getElementById('sCur').textContent = Math.min(idx+1, pool.length);
+  document.getElementById('sScore').textContent = score;
+  document.getElementById('sTotal').textContent = pool.length;
+  bar.style.width = (Object.keys(answered).length/pool.length*100)+'%';
+}
+
+function render(){
+  if(idx>=pool.length){ renderResult(); updateStats(); return; }
+  const q = pool[idx];
+  const chosen = answered[idx];
+  const locked = chosen!==undefined;
+
+  let html = `<div class="card">
+    <div class="qhead">
+      <span class="qnum">Q${idx+1}/${pool.length}</span>
+      <span class="topic-tag">${q.topic}</span>
+    </div>
+    <div class="qtext">${q.q}</div>`;
+
+  if(q.diagram && DIAGRAMS[q.diagram]){
+    html += `<div class="diagram">${DIAGRAMS[q.diagram]}</div>`;
+  }
+
+  html += `<div class="opts">`;
+  q.options.forEach((opt,i)=>{
+    let cls='opt', mark='';
+    if(locked){
+      cls+=' locked';
+      if(i===q.answer){cls+=' correct';mark='<span class="mark">✓</span>';}
+      else if(i===chosen){cls+=' wrong';mark='<span class="mark">✕</span>';}
+    }
+    html += `<button class="${cls}" ${locked?'':`onclick="choose(${i})"`}>
+      <span class="key">${KEYS[i]}</span><span>${opt}</span>${mark}</button>`;
+  });
+  html += `</div>`;
+
+  const miss = locked && chosen!==q.answer;
+  html += `<div class="explain ${locked?'show':''} ${miss?'miss':''}">
+      <span class="lab">${miss?"Not quite — here's why":'Correct!'}</span>${q.explain}</div>`;
+
+  // nav
+  html += `<div class="nav">
+    <button class="prev" ${idx===0?'disabled':''} onclick="go(-1)">← Previous</button>
+    <button class="next" onclick="go(1)">${idx===pool.length-1?'Finish →':'Next →'}</button>
+  </div>`;
+
+  html += `</div>`;
+  stage.innerHTML = html;
+  updateStats();
+}
+
+function choose(i){
+  if(answered[idx]!==undefined) return;
+  answered[idx]=i;
+  if(i===pool[idx].answer) score++;
+  render();
+}
+function go(d){ idx+=d; if(idx<0)idx=0; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+
+function renderResult(){
+  const total=pool.length;
+  const pct=Math.round(score/total*100);
+  const circ=2*Math.PI*70;
+  const off=circ*(1-pct/100);
+  // per-topic breakdown
+  const byTopic={};
+  pool.forEach((q,i)=>{
+    byTopic[q.topic]=byTopic[q.topic]||{c:0,t:0};
+    byTopic[q.topic].t++;
+    if(answered[i]===q.answer) byTopic[q.topic].c++;
+  });
+  let rows='';
+  Object.entries(byTopic).forEach(([t,v])=>{
+    rows+=`<div class="row"><span>${t}</span><span>${v.c}/${v.t}</span></div>`;
+  });
+  let msg = pct>=85?"Outstanding! You've mastered these.":pct>=65?"Solid work — review the misses.":pct>=40?"Good start. Keep drilling.":"Keep practicing — you'll get there.";
+  stage.innerHTML=`<div class="result">
+    <h2>Quiz Complete 🎉</h2>
+    <div class="score-ring">
+      <svg width="160" height="160">
+        <circle cx="80" cy="80" r="70" fill="none" stroke="#eaf3ff" stroke-width="14"/>
+        <circle cx="80" cy="80" r="70" fill="none" stroke="#1d6fe0" stroke-width="14"
+          stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${off}"/>
+      </svg>
+      <div class="pct">${pct}%</div>
+    </div>
+    <p><b>${score} / ${total}</b> correct · ${msg}</p>
+    <button class="restart" onclick="restart()">↻ Retake Quiz</button>
+    <div class="breakdown">${rows}</div>
+  </div>`;
+}
+function restart(){ idx=0;score=0;answered={};render();window.scrollTo({top:0,behavior:'smooth'}); }
+
+render();
+</script>
+</body>
+</html>
